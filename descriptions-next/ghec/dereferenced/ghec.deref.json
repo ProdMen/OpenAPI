@@ -430024,6 +430024,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "examples": {
+                "response-if-content-is-a-file-github-object": {
+                  "summary": "Content is a file using the object media type"
+                },
+                "response-if-content-is-a-directory-github-object": {
+                  "summary": "Content is a directory using the object media type"
+                },
+                "response-if-content-is-a-file": {
+                  "summary": "Content is a file"
+                },
+                "response-if-content-is-a-directory": {
+                  "summary": "Content is a directory"
+                },
+                "response-if-content-is-a-symlink": {
+                  "summary": "Content is a symlink"
+                },
+                "response-if-content-is-a-submodule": {
+                  "summary": "Content is a submodule"
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Response",
@@ -430211,7 +430238,7 @@
                   ]
                 },
                 "examples": {
-                  "response-if-content-is-a-file": {
+                  "response-if-content-is-a-file-github-object": {
                     "summary": "Response if content is a file",
                     "value": {
                       "type": "file",
@@ -430232,7 +430259,7 @@
                       }
                     }
                   },
-                  "response-if-content-is-a-directory": {
+                  "response-if-content-is-a-directory-github-object": {
                     "summary": "Response if content is a directory and the application/vnd.github.v3.object media type is requested",
                     "value": {
                       "type": "dir",
@@ -704381,447 +704408,6 @@
         }
       }
     },
-    "/repos/{owner}/{repo}/tags/protection": {
-      "get": {
-        "summary": "Closing down - List tag protection states for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/enterprise-cloud@latest//rest/repos/rules#get-all-repository-rulesets)\" endpoint instead.\n\nThis returns the tag protection states of a repository.\n\nThis information is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/list-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/enterprise-cloud@latest//rest/repos/tags#closing-down---list-tag-protection-states-for-a-repository"
-        },
-        "parameters": [
-          {
-            "name": "owner",
-            "description": "The account owner of the repository. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "repo",
-            "description": "The name of the repository without the `.git` extension. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "title": "Tag protection",
-                    "description": "Tag protection",
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "integer",
-                        "examples": [
-                          2
-                        ]
-                      },
-                      "created_at": {
-                        "type": "string",
-                        "examples": [
-                          "2011-01-26T19:01:12Z"
-                        ]
-                      },
-                      "updated_at": {
-                        "type": "string",
-                        "examples": [
-                          "2011-01-26T19:01:12Z"
-                        ]
-                      },
-                      "enabled": {
-                        "type": "boolean",
-                        "examples": [
-                          true
-                        ]
-                      },
-                      "pattern": {
-                        "type": "string",
-                        "examples": [
-                          "v1.*"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "pattern"
-                    ]
-                  }
-                },
-                "examples": {
-                  "default": {
-                    "value": [
-                      {
-                        "id": 2,
-                        "pattern": "v1.*"
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
-      },
-      "post": {
-        "summary": "Closing down - Create a tag protection state for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/enterprise-cloud@latest//rest/repos/rules#create-a-repository-ruleset)\" endpoint instead.\n\nThis creates a tag protection state for a repository.\nThis endpoint is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/create-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/enterprise-cloud@latest//rest/repos/tags#closing-down---create-a-tag-protection-state-for-a-repository"
-        },
-        "parameters": [
-          {
-            "name": "owner",
-            "description": "The account owner of the repository. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "repo",
-            "description": "The name of the repository without the `.git` extension. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "pattern": {
-                    "type": "string",
-                    "description": "An optional glob pattern to match against when enforcing tag protection."
-                  }
-                },
-                "required": [
-                  "pattern"
-                ]
-              },
-              "examples": {
-                "default": {
-                  "value": {
-                    "pattern": "v1.*"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Tag protection",
-                  "description": "Tag protection",
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "integer",
-                      "examples": [
-                        2
-                      ]
-                    },
-                    "created_at": {
-                      "type": "string",
-                      "examples": [
-                        "2011-01-26T19:01:12Z"
-                      ]
-                    },
-                    "updated_at": {
-                      "type": "string",
-                      "examples": [
-                        "2011-01-26T19:01:12Z"
-                      ]
-                    },
-                    "enabled": {
-                      "type": "boolean",
-                      "examples": [
-                        true
-                      ]
-                    },
-                    "pattern": {
-                      "type": "string",
-                      "examples": [
-                        "v1.*"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "pattern"
-                  ]
-                },
-                "examples": {
-                  "default": {
-                    "value": {
-                      "enabled": true
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
-      }
-    },
-    "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {
-      "delete": {
-        "summary": "Closing down - Delete a tag protection state for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/enterprise-cloud@latest//rest/repos/rules#delete-a-repository-ruleset)\" endpoint instead.\n\nThis deletes a tag protection state for a repository.\nThis endpoint is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/delete-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/enterprise-cloud@latest//rest/repos/tags#closing-down---delete-a-tag-protection-state-for-a-repository"
-        },
-        "parameters": [
-          {
-            "name": "owner",
-            "description": "The account owner of the repository. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "repo",
-            "description": "The name of the repository without the `.git` extension. The name is not case sensitive.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "tag_protection_id",
-            "description": "The unique identifier of the tag protection.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Response"
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "title": "Basic Error",
-                  "description": "Basic Error",
-                  "type": "object",
-                  "properties": {
-                    "message": {
-                      "type": "string"
-                    },
-                    "documentation_url": {
-                      "type": "string"
-                    },
-                    "url": {
-                      "type": "string"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
-      }
-    },
     "/repos/{owner}/{repo}/tarball/{ref}": {
       "get": {
         "summary": "Download a repository archive (tar)",
@@ -719391,7 +718977,7 @@
       },
       "put": {
         "summary": "Set SCIM information for a provisioned enterprise user",
-        "description": "Replaces an existing provisioned user's information.\n\nYou must supply complete user information, just as you would when provisioning them initially. Any previously existing data not provided will be deleted. To update only a specific attribute, refer to the [Update an attribute for a SCIM user](#update-an-attribute-for-a-scim-enterprise-user) endpoint.\n\n> [!WARNING]\n> Setting `active: false` will suspend a user, and their handle and email will be obfuscated.",
+        "description": "Replaces an existing provisioned user's information.\n\nYou must supply complete user information, just as you would when provisioning them initially. Any previously existing data not provided will be deleted. To update only a specific attribute, refer to the [Update an attribute for a SCIM user](#update-an-attribute-for-a-scim-enterprise-user) endpoint.\n\n> [!WARNING]\n> Setting `active: false` will suspend a user. As a result, their handle and primary email address will be obfuscated.\n>\n> ```\n>{\n>  \"schemas\": [\n>    \"urn:ietf:params:scim:schemas:core:2.0:User\"\n>  ],\n>  \"externalId\": \"E012345\",\n>  \"active\": false,\n>  \"userName\": \"E012345\",\n>  \"name\": {\n>    \"familyName\": \"Octocat\",\n>    \"givenName\": \"Mona\",\n>    \"middleName\": \"Lisa\"\n>  },\n>  \"displayName\": \"Mona Lisa\",\n>  \"emails\": [\n>    {\n>      \"value\": \"mlisa@example.com\",\n>      \"type\": \"work\",\n>      \"primary\": true\n>    }\n>  ],\n>  \"roles\": [\n>    {\n>      \"value\": \"User\"\n>    }\n>  ]\n>}\n> ```",
         "operationId": "enterprise-admin/set-information-for-provisioned-enterprise-user",
         "tags": [
           "enterprise-admin"
@@ -720232,7 +719818,7 @@
       },
       "patch": {
         "summary": "Update an attribute for a SCIM enterprise user",
-        "description": "Update a provisioned user's individual attributes.\n\nTo modify a user's attributes, you'll need to provide a `Operations` JSON formatted request that includes at least one of the following actions: add, remove, or replace. For specific examples and more information on the SCIM operations format, please refer to the [SCIM specification](https://tools.ietf.org/html/rfc7644#section-3.5.2).\n\n> [!NOTE]\n> Complex SCIM `path` selectors that include filters are not supported. For example, a `path` selector defined as `\"path\": \"emails[type eq \\\"work\\\"]\"` will be ineffective.\n\n> [!WARNING]\n> Setting `active: false` will suspend a user, and their handle and email will be obfuscated.\n> ```\n> {\n>   \"Operations\":[{\n>     \"op\":\"replace\",\n>     \"value\":{\n>       \"active\":false\n>     }\n>   }]\n> }\n> ```",
+        "description": "Update a provisioned user's individual attributes.\n\nTo modify a user's attributes, you'll need to provide a `Operations` JSON formatted request that includes at least one of the following actions: add, remove, or replace. For specific examples and more information on the SCIM operations format, please refer to the [SCIM specification](https://tools.ietf.org/html/rfc7644#section-3.5.2).\n\n> [!NOTE]\n> Complex SCIM `path` selectors that include filters are not supported. For example, a `path` selector defined as `\"path\": \"emails[type eq \\\"work\\\"]\"` will be ineffective.\n\n> [!WARNING]\n> Setting `active: false` will suspend a user. As a result, their handle and primary email address will be obfuscated.\n>\n> ```\n> {\n>   \"schemas\": [\n>     \"urn:ietf:params:scim:api:messages:2.0:PatchOp\"\n>   ],\n>   \"Operations\": [\n>     {\n>       \"op\": \"replace\",\n>       \"value\": {\n>         \"active\": false\n>       }\n>     }\n>   ]\n> }\n> ```",
         "operationId": "enterprise-admin/update-attribute-for-enterprise-user",
         "tags": [
           "enterprise-admin"
