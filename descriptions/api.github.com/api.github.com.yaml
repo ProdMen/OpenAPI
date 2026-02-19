@@ -45707,139 +45707,6 @@ paths:
         enabledForGitHubApps: true
         category: repos
         subcategory: repos
-  "/repos/{owner}/{repo}/tags/protection":
-    get:
-      summary: Closing down - List tag protection states for a repository
-      description: |-
-        > [!WARNING]
-        > **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the "[Repository Rulesets](https://docs.github.com/rest/repos/rules#get-all-repository-rulesets)" endpoint instead.
-
-        This returns the tag protection states of a repository.
-
-        This information is only available to repository administrators.
-      tags:
-      - repos
-      operationId: repos/list-tag-protection
-      externalDocs:
-        description: API method documentation
-        url: https://docs.github.com/rest/repos/tags#closing-down---list-tag-protection-states-for-a-repository
-      parameters:
-      - "$ref": "#/components/parameters/owner"
-      - "$ref": "#/components/parameters/repo"
-      responses:
-        '200':
-          description: Response
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  "$ref": "#/components/schemas/tag-protection"
-              examples:
-                default:
-                  "$ref": "#/components/examples/tag-protection-items"
-        '403':
-          "$ref": "#/components/responses/forbidden"
-        '404':
-          "$ref": "#/components/responses/not_found"
-      x-github:
-        githubCloudOnly: false
-        enabledForGitHubApps: true
-        category: repos
-        subcategory: tags
-        deprecationDate: '2024-05-29'
-        removalDate: '2024-08-30'
-      deprecated: true
-    post:
-      summary: Closing down - Create a tag protection state for a repository
-      description: |-
-        > [!WARNING]
-        > **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the "[Repository Rulesets](https://docs.github.com/rest/repos/rules#create-a-repository-ruleset)" endpoint instead.
-
-        This creates a tag protection state for a repository.
-        This endpoint is only available to repository administrators.
-      tags:
-      - repos
-      operationId: repos/create-tag-protection
-      externalDocs:
-        description: API method documentation
-        url: https://docs.github.com/rest/repos/tags#closing-down---create-a-tag-protection-state-for-a-repository
-      parameters:
-      - "$ref": "#/components/parameters/owner"
-      - "$ref": "#/components/parameters/repo"
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                pattern:
-                  type: string
-                  description: An optional glob pattern to match against when enforcing
-                    tag protection.
-              required:
-              - pattern
-            examples:
-              default:
-                value:
-                  pattern: v1.*
-      responses:
-        '201':
-          description: Response
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/tag-protection"
-              examples:
-                default:
-                  "$ref": "#/components/examples/tag-protection"
-        '403':
-          "$ref": "#/components/responses/forbidden"
-        '404':
-          "$ref": "#/components/responses/not_found"
-      x-github:
-        githubCloudOnly: false
-        enabledForGitHubApps: true
-        category: repos
-        subcategory: tags
-        deprecationDate: '2024-05-29'
-        removalDate: '2024-08-30'
-      deprecated: true
-  "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}":
-    delete:
-      summary: Closing down - Delete a tag protection state for a repository
-      description: |-
-        > [!WARNING]
-        > **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the "[Repository Rulesets](https://docs.github.com/rest/repos/rules#delete-a-repository-ruleset)" endpoint instead.
-
-        This deletes a tag protection state for a repository.
-        This endpoint is only available to repository administrators.
-      tags:
-      - repos
-      operationId: repos/delete-tag-protection
-      externalDocs:
-        description: API method documentation
-        url: https://docs.github.com/rest/repos/tags#closing-down---delete-a-tag-protection-state-for-a-repository
-      parameters:
-      - "$ref": "#/components/parameters/owner"
-      - "$ref": "#/components/parameters/repo"
-      - "$ref": "#/components/parameters/tag-protection-id"
-      responses:
-        '204':
-          description: Response
-        '403':
-          "$ref": "#/components/responses/forbidden"
-        '404':
-          "$ref": "#/components/responses/not_found"
-      x-github:
-        githubCloudOnly: false
-        enabledForGitHubApps: true
-        category: repos
-        subcategory: tags
-        deprecationDate: '2024-05-29'
-        removalDate: '2024-08-30'
-      deprecated: true
   "/repos/{owner}/{repo}/tarball/{ref}":
     get:
       summary: Download a repository archive (tar)
@@ -98853,28 +98720,6 @@ components:
       - commit
       - zipball_url
       - tarball_url
-    tag-protection:
-      title: Tag protection
-      description: Tag protection
-      type: object
-      properties:
-        id:
-          type: integer
-          example: 2
-        created_at:
-          type: string
-          example: '2011-01-26T19:01:12Z'
-        updated_at:
-          type: string
-          example: '2011-01-26T19:01:12Z'
-        enabled:
-          type: boolean
-          example: true
-        pattern:
-          type: string
-          example: v1.*
-      required:
-      - pattern
     topic:
       title: Topic
       description: A topic aggregates entities that are related to a subject.
@@ -233362,13 +233207,6 @@ components:
         zipball_url: https://github.com/octocat/Hello-World/zipball/v0.1
         tarball_url: https://github.com/octocat/Hello-World/tarball/v0.1
         node_id: MDQ6VXNlcjE=
-    tag-protection-items:
-      value:
-      - id: 2
-        pattern: v1.*
-    tag-protection:
-      value:
-        enabled: true
     topic:
       value:
         names:
@@ -239919,13 +239757,6 @@ components:
     release-id:
       name: release_id
       description: The unique identifier of the release.
-      in: path
-      required: true
-      schema:
-        type: integer
-    tag-protection-id:
-      name: tag_protection_id
-      description: The unique identifier of the tag protection.
       in: path
       required: true
       schema:
