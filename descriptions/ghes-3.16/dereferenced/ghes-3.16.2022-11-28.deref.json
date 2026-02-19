@@ -295583,6 +295583,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "examples": {
+                "response-if-content-is-a-file-github-object": {
+                  "summary": "Content is a file using the object media type"
+                },
+                "response-if-content-is-a-directory-github-object": {
+                  "summary": "Content is a directory using the object media type"
+                },
+                "response-if-content-is-a-file": {
+                  "summary": "Content is a file"
+                },
+                "response-if-content-is-a-directory": {
+                  "summary": "Content is a directory"
+                },
+                "response-if-content-is-a-symlink": {
+                  "summary": "Content is a symlink"
+                },
+                "response-if-content-is-a-submodule": {
+                  "summary": "Content is a submodule"
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Response",
@@ -295750,7 +295777,7 @@
                   ]
                 },
                 "examples": {
-                  "response-if-content-is-a-file": {
+                  "response-if-content-is-a-file-github-object": {
                     "summary": "Response if content is a file",
                     "value": {
                       "type": "file",
@@ -295771,7 +295798,7 @@
                       }
                     }
                   },
-                  "response-if-content-is-a-directory": {
+                  "response-if-content-is-a-directory-github-object": {
                     "summary": "Response if content is a directory and the application/vnd.github.v3.object media type is requested",
                     "value": {
                       "type": "dir",
