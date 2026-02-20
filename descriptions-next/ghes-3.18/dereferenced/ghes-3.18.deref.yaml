@@ -62021,6 +62021,23 @@ paths:
         required: false
         schema:
           type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            examples:
+              response-if-content-is-a-file-github-object:
+                summary: Content is a file using the object media type
+              response-if-content-is-a-directory-github-object:
+                summary: Content is a directory using the object media type
+              response-if-content-is-a-file:
+                summary: Content is a file
+              response-if-content-is-a-directory:
+                summary: Content is a directory
+              response-if-content-is-a-symlink:
+                summary: Content is a symlink
+              response-if-content-is-a-submodule:
+                summary: Content is a submodule
       responses:
         '200':
           description: Response
@@ -62159,7 +62176,7 @@ paths:
                 - type
                 - url
               examples:
-                response-if-content-is-a-file: &432
+                response-if-content-is-a-file-github-object: &432
                   summary: Response if content is a file
                   value:
                     type: file
@@ -62177,7 +62194,7 @@ paths:
                       git: https://api.github.com/repos/octokit/octokit.rb/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1
                       self: https://api.github.com/repos/octokit/octokit.rb/contents/README.md
                       html: https://github.com/octokit/octokit.rb/blob/master/README.md
-                response-if-content-is-a-directory:
+                response-if-content-is-a-directory-github-object:
                   summary: Response if content is a directory and the application/vnd.github.v3.object
                     media type is requested
                   value:
@@ -63712,8 +63729,19 @@ paths:
                   description: An optional comment associated with dismissing the
                     alert.
                   maxLength: 280
-              required:
-              - state
+                assignees:
+                  type: array
+                  description: |-
+                    Usernames to assign to this Dependabot Alert.
+                    Pass one or more user logins to _replace_ the set of assignees on this alert.
+                    Send an empty array (`[]`) to clear all assignees from the alert.
+                  items:
+                    type: string
+              anyOf:
+              - required:
+                - state
+              - required:
+                - assignees
               additionalProperties: false
             examples:
               default:
