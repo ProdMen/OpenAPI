@@ -31164,6 +31164,23 @@ paths:
         required: false
         schema:
           type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            examples:
+              response-if-content-is-a-file-github-object:
+                summary: Content is a file using the object media type
+              response-if-content-is-a-directory-github-object:
+                summary: Content is a directory using the object media type
+              response-if-content-is-a-file:
+                summary: Content is a file
+              response-if-content-is-a-directory:
+                summary: Content is a directory
+              response-if-content-is-a-symlink:
+                summary: Content is a symlink
+              response-if-content-is-a-submodule:
+                summary: Content is a submodule
       responses:
         '200':
           description: Response
@@ -31172,9 +31189,9 @@ paths:
               schema:
                 "$ref": "#/components/schemas/content-tree"
               examples:
-                response-if-content-is-a-file:
+                response-if-content-is-a-file-github-object:
                   "$ref": "#/components/examples/content-file-response-if-content-is-a-file"
-                response-if-content-is-a-directory:
+                response-if-content-is-a-directory-github-object:
                   "$ref": "#/components/examples/content-file-response-if-content-is-a-directory-object"
             application/json:
               schema:
@@ -31660,8 +31677,19 @@ paths:
                   description: An optional comment associated with dismissing the
                     alert.
                   maxLength: 280
-              required:
-              - state
+                assignees:
+                  type: array
+                  description: |-
+                    Usernames to assign to this Dependabot Alert.
+                    Pass one or more user logins to _replace_ the set of assignees on this alert.
+                    Send an empty array (`[]`) to clear all assignees from the alert.
+                  items:
+                    type: string
+              anyOf:
+              - required:
+                - state
+              - required:
+                - assignees
               additionalProperties: false
             examples:
               default:
@@ -212935,11 +212963,6 @@ components:
         html_url: https://github.com/octocat/hello-world/security/dependabot/1
         created_at: '2022-06-14T15:21:52Z'
         updated_at: '2022-06-14T15:21:52Z'
-        dismissed_at: 
-        dismissed_by: 
-        dismissed_reason: 
-        dismissed_comment: 
-        fixed_at: 
     dependabot-alert-dismissed:
       value:
         number: 2
@@ -213038,7 +213061,6 @@ components:
           site_admin: false
         dismissed_reason: tolerable_risk
         dismissed_comment: This alert is accurate but we use a sanitizer.
-        fixed_at: 
     dependabot-secret-paginated:
       value:
         total_count: 2
