@@ -349927,6 +349927,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "examples": {
+                "response-if-content-is-a-file-github-object": {
+                  "summary": "Content is a file using the object media type"
+                },
+                "response-if-content-is-a-directory-github-object": {
+                  "summary": "Content is a directory using the object media type"
+                },
+                "response-if-content-is-a-file": {
+                  "summary": "Content is a file"
+                },
+                "response-if-content-is-a-directory": {
+                  "summary": "Content is a directory"
+                },
+                "response-if-content-is-a-symlink": {
+                  "summary": "Content is a symlink"
+                },
+                "response-if-content-is-a-submodule": {
+                  "summary": "Content is a submodule"
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Response",
@@ -350114,7 +350141,7 @@
                   ]
                 },
                 "examples": {
-                  "response-if-content-is-a-file": {
+                  "response-if-content-is-a-file-github-object": {
                     "summary": "Response if content is a file",
                     "value": {
                       "type": "file",
@@ -350135,7 +350162,7 @@
                       }
                     }
                   },
-                  "response-if-content-is-a-directory": {
+                  "response-if-content-is-a-directory-github-object": {
                     "summary": "Response if content is a directory and the application/vnd.github.v3.object media type is requested",
                     "value": {
                       "type": "dir",
@@ -354693,12 +354720,7 @@
                       "url": "https://api.github.com/repos/octocat/hello-world/dependabot/alerts/1",
                       "html_url": "https://github.com/octocat/hello-world/security/dependabot/1",
                       "created_at": "2022-06-14T15:21:52Z",
-                      "updated_at": "2022-06-14T15:21:52Z",
-                      "dismissed_at": null,
-                      "dismissed_by": null,
-                      "dismissed_reason": null,
-                      "dismissed_comment": null,
-                      "fixed_at": null
+                      "updated_at": "2022-06-14T15:21:52Z"
                     }
                   }
                 }
@@ -354841,10 +354863,26 @@
                     "type": "string",
                     "description": "An optional comment associated with dismissing the alert.",
                     "maxLength": 280
+                  },
+                  "assignees": {
+                    "type": "array",
+                    "description": "Usernames to assign to this Dependabot Alert.\nPass one or more user logins to _replace_ the set of assignees on this alert.\nSend an empty array (`[]`) to clear all assignees from the alert.",
+                    "items": {
+                      "type": "string"
+                    }
                   }
                 },
-                "required": [
-                  "state"
+                "anyOf": [
+                  {
+                    "required": [
+                      "state"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "assignees"
+                    ]
+                  }
                 ],
                 "additionalProperties": false
               },
@@ -355798,8 +355836,7 @@
                         "site_admin": false
                       },
                       "dismissed_reason": "tolerable_risk",
-                      "dismissed_comment": "This alert is accurate but we use a sanitizer.",
-                      "fixed_at": null
+                      "dismissed_comment": "This alert is accurate but we use a sanitizer."
                     }
                   }
                 }

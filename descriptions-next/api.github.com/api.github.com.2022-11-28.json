@@ -3401,6 +3401,9 @@
             "$ref": "#/components/parameters/dependabot-alert-comma-separated-has"
           },
           {
+            "$ref": "#/components/parameters/dependabot-alert-comma-separated-assignees"
+          },
+          {
             "$ref": "#/components/parameters/dependabot-alert-scope"
           },
           {
@@ -18424,6 +18427,9 @@
           },
           {
             "$ref": "#/components/parameters/dependabot-alert-org-scope-comma-separated-has"
+          },
+          {
+            "$ref": "#/components/parameters/dependabot-alert-comma-separated-assignees"
           },
           {
             "$ref": "#/components/parameters/dependabot-alert-comma-separated-runtime-risk"
@@ -44279,6 +44285,33 @@
             }
           }
         ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "examples": {
+                "response-if-content-is-a-file-github-object": {
+                  "summary": "Content is a file using the object media type"
+                },
+                "response-if-content-is-a-directory-github-object": {
+                  "summary": "Content is a directory using the object media type"
+                },
+                "response-if-content-is-a-file": {
+                  "summary": "Content is a file"
+                },
+                "response-if-content-is-a-directory": {
+                  "summary": "Content is a directory"
+                },
+                "response-if-content-is-a-symlink": {
+                  "summary": "Content is a symlink"
+                },
+                "response-if-content-is-a-submodule": {
+                  "summary": "Content is a submodule"
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Response",
@@ -44288,10 +44321,10 @@
                   "$ref": "#/components/schemas/content-tree"
                 },
                 "examples": {
-                  "response-if-content-is-a-file": {
+                  "response-if-content-is-a-file-github-object": {
                     "$ref": "#/components/examples/content-file-response-if-content-is-a-file"
                   },
-                  "response-if-content-is-a-directory": {
+                  "response-if-content-is-a-directory-github-object": {
                     "$ref": "#/components/examples/content-file-response-if-content-is-a-directory-object"
                   }
                 }
@@ -44807,6 +44840,9 @@
             "$ref": "#/components/parameters/dependabot-alert-comma-separated-has"
           },
           {
+            "$ref": "#/components/parameters/dependabot-alert-comma-separated-assignees"
+          },
+          {
             "$ref": "#/components/parameters/dependabot-alert-scope"
           },
           {
@@ -44978,10 +45014,26 @@
                     "type": "string",
                     "description": "An optional comment associated with dismissing the alert.",
                     "maxLength": 280
+                  },
+                  "assignees": {
+                    "type": "array",
+                    "description": "Usernames to assign to this Dependabot Alert.\nPass one or more user logins to _replace_ the set of assignees on this alert.\nSend an empty array (`[]`) to clear all assignees from the alert.",
+                    "items": {
+                      "type": "string"
+                    }
                   }
                 },
-                "required": [
-                  "state"
+                "anyOf": [
+                  {
+                    "required": [
+                      "state"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "assignees"
+                    ]
+                  }
                 ],
                 "additionalProperties": false
               },
@@ -63337,186 +63389,6 @@
           "category": "repos",
           "subcategory": "repos"
         }
-      }
-    },
-    "/repos/{owner}/{repo}/tags/protection": {
-      "get": {
-        "summary": "Closing down - List tag protection states for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/rest/repos/rules#get-all-repository-rulesets)\" endpoint instead.\n\nThis returns the tag protection states of a repository.\n\nThis information is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/list-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/rest/repos/tags#closing-down---list-tag-protection-states-for-a-repository"
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/owner"
-          },
-          {
-            "$ref": "#/components/parameters/repo"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/tag-protection"
-                  }
-                },
-                "examples": {
-                  "default": {
-                    "$ref": "#/components/examples/tag-protection-items"
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
-      },
-      "post": {
-        "summary": "Closing down - Create a tag protection state for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/rest/repos/rules#create-a-repository-ruleset)\" endpoint instead.\n\nThis creates a tag protection state for a repository.\nThis endpoint is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/create-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/rest/repos/tags#closing-down---create-a-tag-protection-state-for-a-repository"
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/owner"
-          },
-          {
-            "$ref": "#/components/parameters/repo"
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "pattern": {
-                    "type": "string",
-                    "description": "An optional glob pattern to match against when enforcing tag protection."
-                  }
-                },
-                "required": [
-                  "pattern"
-                ]
-              },
-              "examples": {
-                "default": {
-                  "value": {
-                    "pattern": "v1.*"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/tag-protection"
-                },
-                "examples": {
-                  "default": {
-                    "$ref": "#/components/examples/tag-protection"
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
-      }
-    },
-    "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {
-      "delete": {
-        "summary": "Closing down - Delete a tag protection state for a repository",
-        "description": "> [!WARNING]\n> **Closing down notice:** This operation is closing down and will be removed after August 30, 2024. Use the \"[Repository Rulesets](https://docs.github.com/rest/repos/rules#delete-a-repository-ruleset)\" endpoint instead.\n\nThis deletes a tag protection state for a repository.\nThis endpoint is only available to repository administrators.",
-        "tags": [
-          "repos"
-        ],
-        "operationId": "repos/delete-tag-protection",
-        "externalDocs": {
-          "description": "API method documentation",
-          "url": "https://docs.github.com/rest/repos/tags#closing-down---delete-a-tag-protection-state-for-a-repository"
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/owner"
-          },
-          {
-            "$ref": "#/components/parameters/repo"
-          },
-          {
-            "$ref": "#/components/parameters/tag-protection-id"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Response"
-          },
-          "403": {
-            "$ref": "#/components/responses/forbidden"
-          },
-          "404": {
-            "$ref": "#/components/responses/not_found"
-          }
-        },
-        "x-github": {
-          "githubCloudOnly": false,
-          "enabledForGitHubApps": true,
-          "category": "repos",
-          "subcategory": "tags",
-          "deprecationDate": "2024-05-29",
-          "removalDate": "2024-08-30"
-        },
-        "deprecated": true
       }
     },
     "/repos/{owner}/{repo}/tarball/{ref}": {
@@ -137678,46 +137550,6 @@
           "commit",
           "zipball_url",
           "tarball_url"
-        ]
-      },
-      "tag-protection": {
-        "title": "Tag protection",
-        "description": "Tag protection",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "examples": [
-              2
-            ]
-          },
-          "created_at": {
-            "type": "string",
-            "examples": [
-              "2011-01-26T19:01:12Z"
-            ]
-          },
-          "updated_at": {
-            "type": "string",
-            "examples": [
-              "2011-01-26T19:01:12Z"
-            ]
-          },
-          "enabled": {
-            "type": "boolean",
-            "examples": [
-              true
-            ]
-          },
-          "pattern": {
-            "type": "string",
-            "examples": [
-              "v1.*"
-            ]
-          }
-        },
-        "required": [
-          "pattern"
         ]
       },
       "topic": {
@@ -293795,6 +293627,28 @@
             "dismissed_reason": "tolerable_risk",
             "dismissed_comment": "This alert is accurate but we use a sanitizer.",
             "fixed_at": null,
+            "assignees": [
+              {
+                "login": "octocat",
+                "id": 1,
+                "node_id": "MDQ6VXNlcjE=",
+                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/octocat",
+                "html_url": "https://github.com/octocat",
+                "followers_url": "https://api.github.com/users/octocat/followers",
+                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+                "organizations_url": "https://api.github.com/users/octocat/orgs",
+                "repos_url": "https://api.github.com/users/octocat/repos",
+                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/octocat/received_events",
+                "type": "User",
+                "site_admin": false
+              }
+            ],
             "repository": {
               "id": 217723378,
               "node_id": "MDEwOlJlcG9zaXRvcnkyMTc3MjMzNzg=",
@@ -293980,6 +293834,7 @@
             "dismissed_reason": null,
             "dismissed_comment": null,
             "fixed_at": null,
+            "assignees": [],
             "repository": {
               "id": 664700648,
               "node_id": "MDEwOlJlcG9zaXRvcnk2NjQ3MDA2NDg=",
@@ -310406,7 +310261,29 @@
             },
             "dismissed_reason": "tolerable_risk",
             "dismissed_comment": "This alert is accurate but we use a sanitizer.",
-            "fixed_at": null
+            "fixed_at": null,
+            "assignees": [
+              {
+                "login": "octocat",
+                "id": 1,
+                "node_id": "MDQ6VXNlcjE=",
+                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/octocat",
+                "html_url": "https://github.com/octocat",
+                "followers_url": "https://api.github.com/users/octocat/followers",
+                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+                "organizations_url": "https://api.github.com/users/octocat/orgs",
+                "repos_url": "https://api.github.com/users/octocat/repos",
+                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/octocat/received_events",
+                "type": "User",
+                "site_admin": false
+              }
+            ]
           },
           {
             "number": 1,
@@ -310524,7 +310401,8 @@
             "dismissed_by": null,
             "dismissed_reason": null,
             "dismissed_comment": null,
-            "fixed_at": null
+            "fixed_at": null,
+            "assignees": []
           }
         ]
       },
@@ -310651,7 +310529,29 @@
           "dismissed_by": null,
           "dismissed_reason": null,
           "dismissed_comment": null,
-          "fixed_at": null
+          "fixed_at": null,
+          "assignees": [
+            {
+              "login": "octocat",
+              "id": 1,
+              "node_id": "MDQ6VXNlcjE=",
+              "avatar_url": "https://github.com/images/error/octocat_happy.gif",
+              "gravatar_id": "",
+              "url": "https://api.github.com/users/octocat",
+              "html_url": "https://github.com/octocat",
+              "followers_url": "https://api.github.com/users/octocat/followers",
+              "following_url": "https://api.github.com/users/octocat/following{/other_user}",
+              "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
+              "organizations_url": "https://api.github.com/users/octocat/orgs",
+              "repos_url": "https://api.github.com/users/octocat/repos",
+              "events_url": "https://api.github.com/users/octocat/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/octocat/received_events",
+              "type": "User",
+              "site_admin": false
+            }
+          ]
         }
       },
       "dependabot-alert-dismissed": {
@@ -310785,7 +310685,8 @@
           },
           "dismissed_reason": "tolerable_risk",
           "dismissed_comment": "This alert is accurate but we use a sanitizer.",
-          "fixed_at": null
+          "fixed_at": null,
+          "assignees": []
         }
       },
       "dependabot-secret-paginated": {
@@ -317631,19 +317532,6 @@
           }
         ]
       },
-      "tag-protection-items": {
-        "value": [
-          {
-            "id": 2,
-            "pattern": "v1.*"
-          }
-        ]
-      },
-      "tag-protection": {
-        "value": {
-          "enabled": true
-        }
-      },
       "topic": {
         "value": {
           "names": [
@@ -323531,6 +323419,14 @@
           ]
         }
       },
+      "dependabot-alert-comma-separated-assignees": {
+        "name": "assignee",
+        "in": "query",
+        "description": "Filter alerts by assignees.\nProvide a comma-separated list of user handles (e.g., `octocat` or `octocat,hubot`) to return alerts assigned to any of the specified users.\nUse `*` to list alerts with at least one assignee or `none` to list alerts with no assignees.",
+        "schema": {
+          "type": "string"
+        }
+      },
       "dependabot-alert-scope": {
         "name": "scope",
         "in": "query",
@@ -325101,15 +324997,6 @@
       "release-id": {
         "name": "release_id",
         "description": "The unique identifier of the release.",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "integer"
-        }
-      },
-      "tag-protection-id": {
-        "name": "tag_protection_id",
-        "description": "The unique identifier of the tag protection.",
         "in": "path",
         "required": true,
         "schema": {
